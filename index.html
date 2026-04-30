@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telelenker | AI-Powered Crypto Marketing Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0a1a2f 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Language Selector */
+        .lang-bar {
+            background: rgba(0,0,0,0.6);
+            padding: 12px 20px;
+            text-align: right;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .lang-btn {
+            background: #1e2a3a;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .lang-btn:hover, .lang-btn.active {
+            background: #00a8ff;
+            box-shadow: 0 0 10px #00a8ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* Sections */
+        .section {
+            background: rgba(20, 30, 45, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0,168,255,0.3);
+            transition: 0.3s;
+        }
+        .section:hover {
+            border-color: #00a8ff;
+            box-shadow: 0 0 20px rgba(0,168,255,0.2);
+        }
+
+        h1, h2 {
+            color: #00a8ff;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 10px #00a8ff;
+        }
+
+        /* Video Box */
+        .video-box {
+            background: #000;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 2px dashed #00a8ff;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .video-placeholder {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .video-note {
+            color: #888;
+        }
+
+        /* Crypto Demo */
+        .crypto-demo {
+            background: linear-gradient(145deg, #0f212e, #07131c);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .wallet-card {
+            background: #1e2a3a;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Admin Panel (Hidden by default) */
+        .admin-panel {
+            display: none;
+            background: #0a0f1e;
+            border: 2px solid #00a8ff;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        .admin-panel.show {
+            display: block;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #1e2a3a;
+            border: 1px solid #00a8ff;
+            border-radius: 10px;
+            color: white;
+        }
+        button {
+            background: #00a8ff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #0088cc;
+            transform: scale(1.02);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            z-index: 99;
+            box-shadow: 0 0 20px #25D366;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .tool-card {
+            background: #0f1a24;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid #00a8ff;
+        }
+
+        /* Influencer Rules */
+        .influencer-rules {
+            background: #0a1a2f;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            border-right: 3px solid gold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .section { padding: 20px; }
+        }
+
+        /* Urdu & Arabic fonts */
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+            direction: rtl;
+        }
+        .arabic-text {
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            direction: rtl;
+        }
+        [data-lang="urdu"] .english-only { display: none; }
+        [data-lang="arabic"] .english-only { display: none; }
+    </style>
+</head>
+<body data-lang="en">
+
+<div class="lang-bar">
+    <button class="lang-btn active" onclick="setLanguage('en')">🇬🇧 English</button>
+    <button class="lang-btn" onclick="setLanguage('urdu')">🇵🇰 اردو</button>
+    <button class="lang-btn" onclick="setLanguage('arabic')">🇸🇦 العربية</button>
+</div>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="section" style="text-align: center;">
+        <h1>
+            <span class="en">T E L E L E N K E R</span>
+            <span class="urdu" style="display:none;">ٹیلی لِنکر</span>
+            <span class="arabic" style="display:none;">تيلي لينكر</span>
+        </h1>
+        <p class="en">Next‑Gen AI + Blockchain Marketing Agency</p>
+        <p class="urdu" style="display:none;">اے آئی اور بلاکچین پر مبنی جدید ترین مارکیٹنگ ایجنسی</p>
+        <p class="arabic" style="display:none;">وكالة تسويق بالذكاء الاصطناعي والبلوكتشين</p>
+    </div>
+
+    <!-- Video Player Box -->
+    <div class="section">
+        <h2>
+            <span class="en">📺 Campaign Video (Coming Soon)</span>
+            <span class="urdu" style="display:none;">🎥 مہم کی ویڈیو (جلد آ رہی ہے)</span>
+            <span class="arabic" style="display:none;">📺 فيديو الحملة (قريباً)</span>
+        </h2>
+        <div class="video-box" id="videoBox">
+            <div class="video-placeholder">🎬</div>
+            <p class="video-note">Your video will appear here after uploading via Admin Panel</p>
+            <small>MP4 / YouTube link supported</small>
+        </div>
+    </div>
+
+    <!-- Crypto Portal Demo -->
+    <div class="section">
+        <h2>
+            <span class="en">💎 Crypto Portal Demo</span>
+            <span class="urdu" style="display:none;">💎 کرپٹو پورٹل ڈیمو</span>
+            <span class="arabic" style="display:none;">💎 عرض بوابة كريبتو</span>
+        </h2>
+        <div class="crypto-demo">
+            <p class="en"><strong>✅ Smart Contract Payments:</strong> Pay influencers per like/share/comment in USDT, BTC or any crypto they choose.</p>
+            <p class="urdu" style="display:none;">💸 سمارٹ کنٹریکٹ ادائیگیاں: انفلوئنسرز کو لائیک، شیئر، کمنٹ پر ادا کریں</p>
+            <p class="arabic" style="display:none;">💸 دفعات العقود الذكية: دفع لكل إعجاب/مشاركة/تعليق</p>
+            <div class="wallet-card">
+                <span>💰 Live Balance (Demo)</span>
+                <span style="color:#00a8ff;">12,450 USDT</span>
+            </div>
+            <div class="wallet-card">
+                <span>📊 Total Campaigns: 4</span>
+                <span>🎯 Active Influencers: 23</span>
+            </div>
+            <button onclick="alert('Demo only | Real portal will connect to Binance/TrustWallet')">
+                🔗 Connect Wallet (Demo)
+            </button>
+        </div>
+    </div>
+
+    <!-- Modern Tools Explanation -->
+    <div class="section">
+        <h2>
+            <span class="en">⚙️ Ultra‑Rare Tools (How They Work)</span>
+            <span class="urdu" style="display:none;">⚙️ جدید ترین ٹولز (کیسے کام کریں گے؟)</span>
+            <span class="arabic" style="display:none;">⚙️ أدوات فائقة الندرة (كيف تعمل)</span>
+        </h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div style="font-size:40px;">🧠</div>
+                <h3 class="en">AI Sentiment Engine</h3>
+                <h3 class="urdu" style="display:none;">AI جذباتی تجزیہ</h3>
+                <p class="en">Scans millions of comments daily to find people talking about skincare problems — then automatically sends your solution to them.</p>
+                <p class="urdu" style="display:none;">لاکھوں تبصروں کو پڑھ کر ان لوگوں تک آپ کا پیغام پہنچاتا ہے جو آپ کی پروڈکٹ ڈھونڈ رہے ہیں۔</p>
+            </div>
+            <div class="tool-card">
+                <div style="font-size:40px;">⛓️</div>
+                <h3 class="en">Blockchain Ad Ledger</h3>
+                <p class="en">Every like, share, and comment is recorded on-chain. No fake engagement. Pay only for real results.</p>
+                <p class="urdu" style="display:none;">ہر لائیک، شیئر، کمنٹ بلاکچین پر ریکارڈ — جعلی مصروفیت صفر۔</p>
+            </div>
+            <div class="tool-card">
+                <div style="font-size:40px;">🤝</div>
+                <h3 class="en">Smart Influencer Contract</h3>
+                <p class="en">Auto-pays influencers when their promo video hits your targets. No middlemen, no delays.</p>
+                <p class="urdu" style="display:none;">انفلوئنسر کو خودکار ادائیگی جب وہ اپنی ریلز میں آپ کا برانڈ دکھائے۔</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Influencer Rules / What they must do -->
+    <div class="section">
+        <h2>
+            <span class="en">📱 Influencer Job Description</span>
+            <span class="urdu" style="display:none;">📱 انفلوئنسرز کو کیا کرنا ہوگا؟</span>
+            <span class="arabic" style="display:none;">📱 مطلوب من المؤثرين</span>
+        </h2>
+        <div class="influencer-rules">
+            ✅ <span class="en">Mention our product in their Reel (verbal or text overlay)</span>
+            <span class="urdu" style="display:none;">اپنی ریلز میں ہماری پروڈکٹ کا نام لیں یا لکھیں</span><br>
+            ✅ <span class="en">Place our logo/banner in background (visible at least 3 seconds)</span>
+            <span class="urdu" style="display:none;">بیک گراؤنڈ میں ہمارا بینر لگائیں (3 سیکنڈ ظاہر ہو)</span><br>
+            ✅ <span class="en">Add campaign hashtag #Telelenker & #YourBrand</span>
+            <span class="urdu" style="display:none;">ہیش ٹیگ #Telelenker اور اپنا برانڈ لگائیں</span><br>
+            ✅ <span class="en">Get paid per like, share, comment + bonus on sales via unique code</span>
+            <span class="urdu" style="display:none;">ہر لائیک، شیئر، کمنٹ پر ادائیگی + سیلز پر بونس</span>
+        </div>
+        <button onclick="alert('Smart contract demo: payment in USDT after verification')">
+            🔗 View Smart Contract Demo
+        </button>
+    </div>
+
+    <!-- Admin Panel (Hidden until password entered) -->
+    <div class="section">
+        <h2>
+            <span class="en">🛠️ Admin Panel (Secure)</span>
+            <span class="urdu" style="display:none;">🛠️ ایڈمن پینل (مستحکم)</span>
+            <span class="arabic" style="display:none;">🛠️ لوحة الإدارة</span>
+        </h2>
+        <button onclick="toggleAdmin()">🔐 Admin Login</button>
+        <div id="adminPanel" class="admin-panel">
+            <h3>Admin Controls</h3>
+            <label>📹 Video URL (YouTube or direct MP4):</label>
+            <input type="text" id="videoUrl" placeholder="https://youtube.com/... or video.mp4">
+            <button onclick="updateVideo()">Upload / Update Video</button>
+            <hr>
+            <label>📞 WhatsApp Business Number (with country code):</label>
+            <input type="text" id="whatsappNumber" placeholder="e.g., 923001234567">
+            <button onclick="updateWhatsApp()">Save WhatsApp Number</button>
+            <hr>
+            <small>Default password: admin123 (change later)</small>
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/923001234567" id="whatsappLink" class="whatsapp-float" target="_blank">
+    💬 <span class="en">Chat on WhatsApp</span>
+    <span class="urdu" style="display:none;">واٹس ایپ پر رابطہ کریں</span>
+    <span class="arabic" style="display:none;">دردشة واتساب</span>
+</a>
+
+<script>
+    // Language switcher
+    function setLanguage(lang) {
+        document.body.setAttribute('data-lang', lang);
+        document.querySelectorAll('.en, .urdu, .arabic').forEach(el => {
+            if(el.classList.contains('en')) el.style.display = (lang === 'en') ? 'block' : 'none';
+            if(el.classList.contains('urdu')) el.style.display = (lang === 'urdu') ? 'block' : 'none';
+            if(el.classList.contains('arabic')) el.style.display = (lang === 'arabic') ? 'block' : 'none';
+        });
+        // Also handle inline groups
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    // Admin panel toggle (simple password)
+    function toggleAdmin() {
+        let pwd = prompt("Enter Admin Password:");
+        if(pwd === "admin123") {
+            document.getElementById('adminPanel').classList.toggle('show');
+        } else if(pwd !== null) {
+            alert("Wrong password! Only admin can access.");
+        }
+    }
+
+    // Update video player
+    function updateVideo() {
+        let url = document.getElementById('videoUrl').value;
+        if(url) {
+            let videoHtml = '';
+            if(url.includes('youtube.com') || url.includes('youtu.be')) {
+                let embedUrl = url.replace('watch?v=', 'embed/').replace('youtu.be/', 'youtube.com/embed/');
+                videoHtml = `<iframe width="100%" height="400" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`;
+            } else {
+                videoHtml = `<video width="100%" controls src="${url}"></video>`;
+            }
+            document.getElementById('videoBox').innerHTML = `<div class="video-placeholder">▶️</div>` + videoHtml;
+            alert("Video updated successfully!");
+        } else {
+            alert("Please enter a valid video URL");
+        }
+    }
+
+    // Update WhatsApp number
+    function updateWhatsApp() {
+        let number = document.getElementById('whatsappNumber').value.trim();
+        if(number) {
+            let clean = number.replace(/\D/g, '');
+            document.getElementById('whatsappLink').href = `https://wa.me/${clean}`;
+            alert(`WhatsApp number changed to +${clean}`);
+        } else {
+            alert("Enter a valid number with country code");
+        }
+    }
+
+    // Initialize demo
+    window.onload = () => {
+        setLanguage('en');
+    }
+</script>
+
+</body>
+</html>
